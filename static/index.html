@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Hub</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<aside id="side" aria-label="Sessions">
+  <div class="side-top">
+    <a class="brand" href="#/new">Claude Hub</a>
+    <a class="btn primary" href="#/new">New chat</a>
+  </div>
+  <div class="side-tools">
+    <input id="search" type="search" placeholder="Find a session (Ctrl K)" aria-label="Find a session" autocomplete="off">
+    <div class="seg" role="group" aria-label="Group sessions by">
+      <button data-group="time">Recent</button><button data-group="folder">Folders</button>
+    </div>
+  </div>
+  <nav id="list"></nav>
+  <div class="side-foot">
+    <button id="temp" class="quiet" hidden></button>
+    <button id="notify" class="quiet">Notify me when Claude finishes</button>
+  </div>
+</aside>
+<div id="veil"></div>
+<main id="main">
+  <header id="head">
+    <button id="menu" class="btn" aria-label="Show sessions">Sessions</button>
+    <div class="head-text"><h1 id="title"></h1><p id="where"></p></div>
+    <div class="head-actions">
+      <button id="copycmd" class="btn" title="Copy the command that opens this session in a terminal">Copy terminal command</button>
+      <button id="closechat" class="btn" title="Stop this session's Claude process. The conversation is kept.">Close</button>
+    </div>
+  </header>
+  <div id="scroll" tabindex="-1">
+    <div id="new" class="col" hidden>
+      <h2>Start a chat</h2>
+      <label for="cwd">Folder Claude works in</label>
+      <input id="cwd" list="folders" spellcheck="false" autocomplete="off">
+      <datalist id="folders"></datalist>
+      <p id="cwdnote" class="note" role="status"></p>
+      <div id="recent"></div>
+    </div>
+    <div id="chat" class="col" hidden>
+      <button id="earlier" class="btn" hidden>Load earlier messages</button>
+      <div id="items"></div>
+      <div id="stream"></div>
+      <div id="pending"></div>
+      <div id="status" role="status"></div>
+    </div>
+  </div>
+  <button id="jump" class="btn" hidden>Jump to latest</button>
+  <div id="dock">
+    <div id="asks"></div>
+    <div id="banner" hidden></div>
+    <form id="composer">
+      <div id="slash" role="listbox" aria-label="Commands" hidden></div>
+      <div id="thumbs"></div>
+      <textarea id="text" rows="1" aria-label="Message" placeholder="Message Claude"></textarea>
+      <div class="bar">
+        <select id="mode" aria-label="Permissions"></select>
+        <select id="model" aria-label="Model"></select>
+        <select id="effort" aria-label="Effort"></select>
+        <button type="button" id="attach" class="btn">Add image</button>
+        <input id="file" type="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple hidden>
+        <span class="grow"></span>
+        <button type="button" id="stop" class="btn" hidden>Stop <kbd>Esc</kbd></button>
+        <button id="send" class="btn primary">Send</button>
+      </div>
+    </form>
+  </div>
+</main>
+<div id="toast" role="alert" hidden></div>
+<script src="/vendor/marked.js"></script>
+<script src="/vendor/purify.js"></script>
+<script src="/vendor/highlight.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

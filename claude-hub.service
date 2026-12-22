@@ -1,0 +1,13 @@
+[Unit]
+Description=Claude Hub (http://localhost:8888)
+
+[Service]
+ExecStart=/usr/bin/python3 %h/claude-widgets/server.py
+Environment=PATH=%h/.atuin/bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin:/snap/bin
+Restart=on-failure
+# The hub closes its own Claude processes when it stops.
+KillMode=mixed
+TimeoutStopSec=20
+
+[Install]
+WantedBy=default.target
