@@ -1,15 +1,17 @@
 :root {
   color-scheme: light dark;
+  /* The five theme colours. theme.js overrides them; these are the fallback. */
+  --accent: light-dark(#1f6f5c, #74c9b0);
   --bg: light-dark(#fbfcfb, #141816);
   --side: light-dark(#eff2f0, #191e1b);
-  --raise: light-dark(#ffffff, #1e2421);
-  --sink: light-dark(#f1f4f2, #101312);
-  --line: light-dark(#d8dedb, #2e3632);
   --ink: light-dark(#1b211e, #e2e8e4);
-  --dim: light-dark(#59645f, #97a39d);
-  --accent: light-dark(#1f6f5c, #74c9b0);
-  --on-accent: light-dark(#ffffff, #0d1a16);
   --mine: light-dark(#e2eeea, #22332d);
+  --on-accent: light-dark(#ffffff, #101413);
+  /* Everything below follows from them. */
+  --raise: light-dark(color-mix(in srgb, var(--bg), #fff 70%), color-mix(in srgb, var(--bg), #fff 5%));
+  --sink: color-mix(in srgb, var(--bg), var(--ink) 4%);
+  --line: color-mix(in srgb, var(--bg), var(--ink) 15%);
+  --dim: color-mix(in srgb, var(--ink), var(--bg) 29%);
   --ask: light-dark(#8f5500, #f2b763);
   --ask-bg: light-dark(#fff6e6, #2a2216);
   --work: light-dark(#2a5fc4, #8db4ff);
@@ -88,6 +90,7 @@ kbd { font: 11px var(--mono); color: var(--dim); }
 #cwd { font: 14px var(--mono); padding: 9px 12px; }
 .note { font-size: 13px; color: var(--dim); min-height: 20px; margin-top: 5px; }
 .note.bad { color: var(--bad); }
+#theme-note { color: var(--ask); }
 #recent { margin-top: 14px; border-top: 1px solid var(--line); }
 #recent button { display: flex; gap: 14px; width: 100%; padding: 8px 4px; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; cursor: pointer; }
 #recent button:hover { background: var(--sink); }
@@ -181,6 +184,22 @@ pre.out { margin: 10px 0; white-space: pre-wrap; }
 .ask fieldset small { color: var(--dim); font-size: 13px; display: block; }
 .ask fieldset input[type=text] { width: 100%; }
 #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); max-width: min(560px, 92vw); padding: 10px 16px; border-radius: 9px; background: var(--ink); color: var(--bg); font-size: 14px; z-index: 9; }
+
+/* appearance */
+#theme { width: min(340px, calc(100vw - 24px)); max-height: calc(100vh - 24px); margin: auto 12px 12px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--raise); color: var(--ink); box-shadow: 0 10px 40px rgb(0 0 0 / .28); }
+#theme::backdrop { background: none; }
+#theme h2 { font-size: 16px; font-weight: 600; margin-bottom: 12px; }
+#theme h3 { font-size: 13.5px; font-weight: 600; margin: 16px 0 4px; }
+.seg.three { grid-template-columns: 1.4fr 1fr 1fr; background: var(--sink); }
+.seg button:disabled { opacity: .5; cursor: default; }
+#theme-presets { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+#theme-presets button { display: flex; align-items: center; gap: 9px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px; background: none; font-size: 13.5px; text-align: left; cursor: pointer; }
+#theme-presets button:hover { border-color: var(--dim); }
+#theme-presets button[aria-pressed=true] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); font-weight: 600; }
+#theme-presets i { flex: none; width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--line); }
+#theme-custom label { display: flex; align-items: center; justify-content: space-between; padding: 3px 0; font-size: 14px; cursor: pointer; }
+#theme-custom input { width: 46px; height: 28px; padding: 2px; border: 1px solid var(--line); border-radius: 7px; background: var(--raise); cursor: pointer; }
+#theme .acts { display: flex; margin-top: 8px; }
 
 /* code colours */
 .hljs-comment, .hljs-quote { color: var(--dim); font-style: italic; }

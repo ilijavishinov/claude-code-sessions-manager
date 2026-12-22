@@ -575,6 +575,37 @@ function drawNew() {
   checkFolder();
 }
 
+/* ---------- appearance ---------- */
+const PARTS = { accent: 'Buttons and links', bg: 'Background', side: 'Sidebar', ink: 'Text', mine: 'Your messages' };
+$('theme-presets').append(...[...Object.entries(Theme.PRESETS), ['custom', { name: 'Your colours' }]].map(([id, p]) =>
+  h('button', { type: 'button', 'data-preset': id, onclick: () => { Theme.update({ preset: id }); drawTheme(); } }, h('i', {}), p.name)));
+$('theme-custom').append(...Theme.KEYS.map(k => h('label', {}, PARTS[k], h('input', { type: 'color', 'data-part': k,
+  oninput: e => { Theme.update({ preset: 'custom', custom: { ...Theme.colours(), [k]: e.target.value } }); drawTheme(); } }))));
+function drawTheme() {
+  const { preset, mode } = Theme.state, c = Theme.colours(), own = preset === 'custom';
+  document.querySelectorAll('[data-mode]').forEach(b => { b.disabled = own; b.setAttribute('aria-pressed', !own && b.dataset.mode === mode); });
+  document.querySelectorAll('[data-preset]').forEach(b => {
+    const p = b.dataset.preset === 'custom' ? Theme.state.custom : Theme.PRESETS[b.dataset.preset][Theme.isDark() ? 'dark' : 'light'];
+    b.hidden = !p;                  // "Your colours" appears once there are some
+    if (!p) return;
+    b.setAttribute('aria-pressed', b.dataset.preset === preset);
+    b.firstChild.style.background = `linear-gradient(135deg, ${p.accent} 50%, ${p.mine} 50%)`;
+  });
+  document.querySelectorAll('[data-part]').forEach(i => { i.value = c[i.dataset.part]; });
+  const weak = Object.entries({ 'the background': c.bg, 'the sidebar': c.side, 'your messages': c.mine }).filter(([, v]) => Theme.contrast(c.ink, v) < 4.5).map(([n]) => n);
+  $('theme-note').textContent = weak.length ? `Text is hard to read on ${weak.join(' and ')}. Pick colours further apart.`
+    : Theme.contrast(c.accent, c.bg) < 3 ? 'Links are hard to see on the background. Pick a stronger colour for buttons and links.' : '';
+}
+Theme.watch(drawTheme);
+document.querySelectorAll('[data-mode]').forEach(b => { b.onclick = () => { Theme.update({ mode: b.dataset.mode }); drawTheme(); }; });
+$('look').onclick = () => { document.body.classList.remove('menu'); drawTheme(); $('theme').showModal(); };
+$('theme-done').onclick = () => $('theme').close();
+$('theme-reset').onclick = () => { Theme.update({ preset: 'pine', mode: 'system', custom: null }); drawTheme(); };
+$('theme').onclick = e => {         // a click outside the panel closes it
+  const r = $('theme').getBoundingClientRect();
+  if (e.target === $('theme') && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) $('theme').close();
+};
+
 /* ---------- navigation ---------- */
 function route() {
   const id = /^#\/s\/([0-9a-f-]{36})$/.exec(location.hash)?.[1];
@@ -593,6 +624,7 @@ function route() {
 }
 addEventListener('hashchange', route);
 addEventListener('keydown', e => {
+  if ($('theme').open) return;      // Esc closes the panel; it must not stop Claude
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); document.body.classList.add('menu'); $('search').focus(); $('search').select(); }
   else if (e.key === 'Escape' && document.body.classList.contains('menu')) document.body.classList.remove('menu');
   else if (e.key === 'Escape' && alive() && cur.live.busy && document.activeElement !== $('search')) interrupt();

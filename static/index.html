@@ -6,6 +6,7 @@
 <title>Claude Hub</title>
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/app.css">
+<script src="/theme.js"></script>
 </head>
 <body>
 <aside id="side" aria-label="Sessions">
@@ -23,6 +24,7 @@
   <div class="side-foot">
     <button id="temp" class="quiet" hidden></button>
     <button id="notify" class="quiet">Notify me when Claude finishes</button>
+    <button id="look" class="quiet" aria-haspopup="dialog">Appearance</button>
   </div>
 </aside>
 <div id="veil"></div>
@@ -73,6 +75,17 @@
     </form>
   </div>
 </main>
+<dialog id="theme" aria-labelledby="theme-title">
+  <h2 id="theme-title">Appearance</h2>
+  <div class="seg three" id="theme-mode" role="group" aria-label="Light or dark">
+    <button data-mode="system">Match system</button><button data-mode="light">Light</button><button data-mode="dark">Dark</button>
+  </div>
+  <div id="theme-presets" role="group" aria-label="Theme"></div>
+  <h3>Your own colours</h3>
+  <div id="theme-custom"></div>
+  <p id="theme-note" class="note" role="status"></p>
+  <div class="acts"><button id="theme-reset" class="btn">Reset</button><span class="grow"></span><button id="theme-done" class="btn primary">Done</button></div>
+</dialog>
 <div id="toast" role="alert" hidden></div>
 <script src="/vendor/marked.js"></script>
 <script src="/vendor/purify.js"></script>
